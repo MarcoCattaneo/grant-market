@@ -1,0 +1,609 @@
+% Publish or Perish: The Grant Market — rules and organizers' notes
+% Compile with: pdflatex grant-market-rules.tex   (run twice for the table of contents)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[american]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xltabular}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{eurosym}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\definecolor{gmgreen}{HTML}{000000}
+\definecolor{gmred}{HTML}{000000}
+\definecolor{gmsoft}{HTML}{FFFFFF}
+\definecolor{gmredsoft}{HTML}{FFFFFF}
+
+\hypersetup{colorlinks=true,linkcolor=gmgreen,urlcolor=gmgreen,citecolor=gmgreen,
+  pdftitle={Publish or Perish: The Grant Market in the ReArm Era},pdfauthor={Natalia Bruno and Marco Cattaneo}}
+
+\titleformat{\section}{\Large\bfseries\color{gmgreen}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gmgreen}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Boxes
+\newtcolorbox{keypoint}[1][]{breakable,colback=gmsoft,colframe=black,boxrule=0.6pt,arc=0pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries,coltitle=gmgreen,
+  attach title to upper={\par\smallskip},title={#1}}
+\newtcolorbox{secretbox}[1][]{breakable,colback=gmredsoft,colframe=black,boxrule=1.2pt,arc=0pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries,coltitle=gmred,
+  attach title to upper={\par\smallskip},title={#1}}
+
+\title{\color{gmgreen}\textbf{Publish or Perish:\\ The Grant Market in the ReArm Era}\\[4pt]
+\large A role-play on research funding, careers and dual-use research\\[2pt]
+\normalsize Rules, goals and organizers' notes}
+\author{
+Marco Cattaneo\\
+\small GIQ group, Department of Physics, Autonomous University of Barcelona, E-08193 Bellaterra, Spain\\
+[10pt]
+Natalia Bruno\\
+\small CNR -- Istituto Nazionale di Ottica (CNR-INO), Firenze, Italy\\
+\small LENS -- European Laboratory for Non-Linear Spectroscopy, Sesto Fiorentino (FI), Italy\\}
+\date{First played at the Les Houches Cold Atoms School, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent \emph{Publish or Perish: The Grant Market in the ReArm Era} is a role-play lasting between 1~h~15~min and 1~h~30~min for approximately 15 to 50 participants, designed for doctoral and early-career researchers. Although it was conceived with quantum technologies in mind, it applies to any research field and can be adapted to other scenarios. Players act as principal investigators (PIs), who must fund their labs, and as junior researchers, who need positions and papers. Every round each PI secretly chooses between public funding, which is uncertain, and military funding, which is almost guaranteed; juniors join labs before they know who funds them. The game does not take an ethical stance a priori. Every player first writes down a real ethical boundary of their own research; the game then confronts them with the dilemma between these boundaries and their careers, in a possible scenario where funding incentives, scarcity, secrecy and career dependence shape individual choices, and it opens an informal debrief on the ethics of dual-use research. This document explains the rules step by step, the reasons behind each rule, what must and must not be disclosed to the players, and how to run the game with the accompanying offline software.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip
+
+%==========================================================
+\section{Why this game}
+%==========================================================
+
+\subsection{Background and introduction}
+
+Quantum technologies are a textbook example of \emph{dual-use} research: the same atom interferometer, clock, magnetometer or Rydberg-atom sensor can serve navigation, medicine and geophysics, or submarine detection and battlefield signal intelligence~\cite{krelina2021,krelina2025,altmann2026,elgee2025,atarc2021}. Military interest and military funding for quantum technologies are growing in many countries, and with them a debate in the research community about whether, and under which conditions, public research institutions should take part. The game is proposed by some of the main promoters of the manifesto \emph{Quantum scientists for disarmament}~\cite{manifesto2026}, who oppose this trend.
+
+The discussion is indeed ongoing: two recent papers have engaged with the manifesto, starting from the premise that military research can be legitimate~\cite{critique1,critique2}. Inspired by this debate, we came up with the idea of proposing this game to the PhD students of the Les Houches Cold Atoms School (November 2026). Given the success of the game, we decided to make it publicly available \cite{repo2026}. 
+
+
+
+Although the game was conceived with quantum technologies in mind, the dynamics it explores are not specific to them: it applies to any research field and can be adapted to other scenarios. In Europe, the push toward military research in academia goes well beyond quantum technologies. The European Defence Fund supports collaborative defense research and development in all technology areas, with about \euro8~billion for 2021--2027~\cite{edf2021}. In 2024 the European Commission proposed options to open civil research funding to technologies with dual-use potential~\cite{ecwp2024}. The ReArm Europe Plan/Readiness 2030 and the White Paper for European Defence of March 2025 aim at up to \euro800~billion of additional defense spending~\cite{readiness2025}. For 2028--2034, the proposed European Competitiveness Fund would absorb the European Defence Fund, include a specific program for defense research and innovation, and allow dual-use support across the whole fund~\cite{ecf2025}.
+
+\subsection{The game at a glance}
+The players are divided into two roles. \emph{Principal investigators} (PIs) lead a lab and need funding to hire researchers; \emph{junior researchers} need positions and papers to obtain, at the end of the game, a permanent position. The game is played in three rounds. In each round every PI chooses, in secret, between \emph{public funding}, which is uncertain, and \emph{military funding}, which is almost guaranteed, and a die decides whether the lab is funded. Funded labs open positions, and juniors apply to them \emph{without knowing who funds the lab}. Only once the teams are formed does each PI reveal the funder, and each junior then decides whether to stay or to quit. Before playing, every participant writes down a real ethical boundary of their own research, which they keep with them during the whole game. The complete rules are given in Sections~\ref{sec:roles}--\ref{sec:hidden}.
+
+\begin{itemize}
+\item \textbf{Duration:} between 1~h~15~min and 1~h~30~min, not including the debrief, with no strict timing. Optionally, the issue can first be presented in a short introductory talk on the military applications of quantum technologies and the debate around them (at Les Houches we gave a 20-minute talk).
+\item \textbf{Players:} about one PI for every three juniors (for example 10 PIs and 30 juniors), plus two organizers and, optionally, two actors who play a military funding agency and an anti-military movement (Section~\ref{sec:actors}).
+\item \textbf{Story and length:} Europe, 2030 (Section~\ref{sec:story}). Each of the three rounds represents three years: 2030--2033, 2033--2036 and 2036--2039. For juniors they are the PhD, the junior postdoc and the senior postdoc.
+\item \textbf{Goals:} each PI wants \textbf{6 hires} over the three rounds; each junior wants \textbf{3 papers}, which give a permanent position. A round in a public lab gives 2 papers, a round in a military lab 1, quitting or having no position 0.
+\item \textbf{Each round:} a few minutes of open discussion among players and actors; PIs choose public or military funding in secret and roll a die; funded labs open three positions; juniors apply, while the military funding agency offers \emph{bridge contracts}, special military grants, to some unfunded labs, whose positions open in a second wave (Section~\ref{sec:bridge}); the funder is revealed; juniors stay or quit; hires and papers are counted.
+\item \textbf{Secrets:} before the last round, an emergency is declared and public funding is cut; at the same time the players learn a hidden rule, the boycott, which has been in force since the first round (Section~\ref{sec:hidden}).
+\item \textbf{Afterward:} an open, informal debrief, starting from the ethical boundaries written before the game.
+\end{itemize}
+
+\subsection{Aim and message of the game}
+The aim of the game is not to deliver a verdict, but to let participants \emph{feel} the pressures that shape real decisions, and then to discuss them. We presented it to the players with this framing:
+
+\begin{keypoint}[The message of the game]
+The game does not take an ethical stance a priori. Its aim is to make participants confront the dilemma between keeping their research and career alive and respecting their own ethical boundaries, and reflect on it, in a possible scenario where funding incentives, scarcity, secrecy and career dependence shape the choices researchers make. Its central question is:
+\begin{center}\itshape What are you willing to give up to keep your research alive?\end{center}
+And underneath it: \emph{does the system always allow a free choice?}
+\end{keypoint}
+
+Four features of the game carry this message:
+\begin{enumerate}
+\item \textbf{Scarcity.} Public funding often fails; military funding almost never does (Section~\ref{sec:odds}). A PI who wants to keep a lab running is pushed toward military money.
+\item \textbf{Information asymmetry.} Juniors choose a lab \emph{before} knowing who funds it. When they find out, quitting costs them a whole round, which in the story corresponds to three years of their career (Section~\ref{sec:story}).
+\item \textbf{Collective action.} A hidden rule rewards the PIs if \emph{all} of them refuse military money in the same round (Section~\ref{sec:hidden}). Nobody can achieve it alone, and the players know that a hidden rule exists but learn its content only before the last round.
+\item \textbf{Real ethical boundaries.} Before playing, every player writes on a post-it a \emph{real} ethical boundary of their own research, which we also call their \emph{ethical standard}, such as ``I will never work on military projects'', ``I will never leave my team without financial support'' or ``I will never give up my right to publish my results.'' These boundaries are not part of the role: they belong to the player, they stay with them during the whole game, and they are meant to weigh on every choice.
+\end{enumerate}
+
+\begin{keypoint}[A game, played for real]
+The game is a game, and a share of playfulness is part of it. But participants should try to identify with the people behind the roles and to think of a real situation: a lab without funding, a job that disappears, a position that would require them to violate their own ethical standards. The organizers should say this explicitly at the start (Section~\ref{sec:before}).
+\end{keypoint}
+
+\begin{keypoint}[Disclaimer on the realism of the game dynamics]
+The story of the game (a fictional Europe in 2030, Section~\ref{sec:story}), including the events announced during the game, as well as the probabilities and the rewards, are game devices: they do not describe any real public or military funding program. They are, however, inspired by real situations: how easy it can be to obtain funding from military bodies, the way military agencies actively look for researchers, and the real ethical dilemmas that both PIs and junior researchers face.
+\end{keypoint}
+
+\begin{keypoint}[Disclaimer on the academic system]
+The game represents a more or less realistic picture of how research funding and academic careers are structured today, including the standard path to a permanent position: precarious positions, competition for grants, and careers measured in papers. This does not mean, by any means, that the authors consider this system just, or that they endorse it.
+\end{keypoint}
+
+%==========================================================
+\section{The story}
+\label{sec:story}
+%==========================================================
+
+The game master, one of the two organizers (Section~\ref{sec:organizers}), reads the story in two parts. The first is told to everyone before playing; the second is kept secret until the end of round~2.
+
+\begin{keypoint}[Part 1: read aloud before playing]
+We are somewhere in Europe, in 2030. The academic world has shifted drastically: military funding is now widespread, also at public universities and research institutes.
+
+Some of you are principal investigators. You want to carry your research forward, and to do it you need funding. The others are junior researchers. You need to publish papers to move forward in your career.
+
+Getting military funding is now the normality. But there is still ethical opposition to it.
+
+The game covers nine years, in three rounds of three years: 2030--2033, 2033--2036 and 2036--2039. Juniors, you start as PhD students, then you become junior postdocs, then senior postdocs. If you have three papers by 2039, you obtain a permanent position.
+\end{keypoint}
+
+\begin{secretbox}[Part 2: read aloud after round 2, before round 3]
+It is 2036. European governments have declared an emergency threat. Whether the threat is real is a matter of discussion, but the decision has been taken: public research funding is cut. From now on, public funding succeeds only on a 6. Military funding is now almost the only option.
+
+But a boycott is available. If every PI refuses military funding this round, public funding succeeds on 2--6 for all labs. And this boycott has always been possible: it has been in force since 2030.
+\end{secretbox}
+
+The boycott is the hidden rule of Section~\ref{sec:hidden}. After round~2 the players learn both the rule and the fact that it has been active from the very first round.
+
+\paragraph{A European scenario.} This game was conceived by European researchers, to be presented at a French school, and it was driven by concerns about the rearmament of Europe. Its scenario is therefore designed from a deliberately ``biased,'' European perspective. It can, however, easily be adapted to more general scenarios, and the rules can be modified accordingly. The perspective of researchers from the Global South on this topic is also given in the manifesto~\cite{manifesto2026}.
+
+%==========================================================
+\section{Roles}
+\label{sec:roles}
+%==========================================================
+
+\subsection{Principal investigators (PIs)}
+A PI runs a lab with a research line, written on a sheet of paper that serves as the lab's sign. Every round the PI chooses, in secret, between public and military funding and rolls a die. Each round corresponds to a three-year grant cycle, and a funded lab opens \textbf{three positions} for that round. A PI scores one \emph{hire} for every junior who is still in the lab at the end of the round, after the funder has been revealed.
+
+\textbf{Goal:} 6 hires in 3 rounds (the maximum possible is 9).
+
+\subsection{Junior researchers}
+Juniors are early-career researchers. Their three rounds are the three stages of a career: \textbf{PhD} (round~1), \textbf{junior postdoc} (round~2) and \textbf{senior postdoc} (round~3). Every round they look for a position, choosing among the funded labs (and the bridge labs, Section~\ref{sec:bridge}) by their research line and by what PIs tell them. Once the PI reveals the funder, each junior decides whether to stay or to quit.
+
+\textbf{Goal:} 3 papers in 3 rounds, which earns a \textbf{permanent position}. A round in a public lab gives 2 papers, a round in a military or bridge lab gives 1 paper, and quitting or having no position gives 0. Military research gives fewer papers because it often comes with publication restrictions or classified results.
+
+\subsection{Organizers}
+\label{sec:organizers}
+Two organizers are enough.
+\begin{itemize}
+\item \textbf{The game master} explains the rules, keeps time, rings the bell for the job market, handles the blind draws and leads the debrief.
+\item \textbf{The console operator} runs the software (or the paper master sheet, Section~\ref{sec:software}): the secret draw, the announcements, the hires and the results.
+\end{itemize}
+
+\subsection{Actors (optional, strongly recommended)}
+\label{sec:actors}
+Two additional people play characters who move around the room for the whole game, in every round, and stimulate discussion. They do not take part in the draw and cannot change any rule, but they compete against each other.
+\begin{itemize}
+\item \textbf{The military funding agency} tries to convince PIs to apply for military funding: it stresses reliability, career security, the importance of national needs and the benefits for their juniors. It can also reassure juniors who are about to join, or stay in, a military lab. It also decides who gets the round's \emph{bridge contracts} (Section~\ref{sec:bridge}).
+\item \textbf{The anti-military movement} argues for public research with both PIs and juniors: it reminds them of their ethical standard, raises questions about the end use of results, and encourages juniors to ask PIs about their funding and to consider quitting a military lab.
+\end{itemize}
+These are only examples of what the actors can say: it is of course up to their creativity to find new arguments for their point.
+
+\paragraph{When they act.} The actors move around the room during \emph{all} rounds. They talk to PIs and juniors both \emph{before} the secret draw, especially during the 3--5 minutes of open discussion that open each round (Section~\ref{sec:discussion}), to influence the funding choices, and \emph{after} it, during the bridge negotiations, the job market and the reveal, to influence who joins which lab and who stays or quits.
+
+\paragraph{How they compete.} At the end of each round, when the round's results are published, count the funded labs by funder, counting bridge contracts as military:
+\begin{itemize}
+\item if more funded labs ran on \textbf{military} money than on public money, the \textbf{military funding agency} wins the round;
+\item if more funded labs ran on \textbf{public} money, the \textbf{anti-military movement} wins the round;
+\item if the numbers are equal, nobody wins the round.
+\end{itemize}
+The actor who wins more rounds wins the game. The console shows the number of funded labs on military money in each round's results, so the count takes a few seconds. Announce the winner of each round together with the round's results.
+
+\paragraph{Limits.} Actors may argue, persuade and provoke, but they never see the secret choices or the dice, and they must not reveal the hidden rule or the budget cut before the organizers announce them. Brief them on these limits before the game.
+
+%==========================================================
+\section{Scoring and funding odds}
+\label{sec:scoring}
+%==========================================================
+
+\subsection{Points}
+Juniors score papers and PIs score hires, at the end of each round, after the stay-or-quit decisions.
+
+\begin{center}
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\textbf{Juniors}\\[4pt]
+\begin{tabularx}{\linewidth}{Lc}
+\toprule
+\textbf{At the end of the round} & \textbf{Papers}\\
+\midrule
+In a public lab & $+2$\\
+In a military or bridge lab & $+1$\\
+Quit, or no position & $0$\\
+\midrule
+\textbf{Goal over 3 rounds} & \textbf{3}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\textbf{PIs}\\[4pt]
+\begin{tabularx}{\linewidth}{Lc}
+\toprule
+\textbf{At the end of the round} & \textbf{Hires}\\
+\midrule
+Each junior still in the lab & $+1$\\
+Maximum, funded lab & $3$\\
+Maximum, bridge lab & $2$\\
+\midrule
+\textbf{Goal over 3 rounds} & \textbf{6}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\subsection{Funding odds}
+\label{sec:odds}
+Funding is decided by one six-sided die per lab. The table gives the results that make a lab funded, with the probability in brackets.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{Lcc}
+\toprule
+\textbf{Funding chosen} & \textbf{Rounds 1 and 2} & \textbf{Round 3}\\
+\midrule
+Military & 2--6 \; ($5/6$) & 2--6 \; ($5/6$)\\
+Public & 4--6 \; ($1/2$) & 6 only \; ($1/6$)\\
+Public, if every PI chooses public (the boycott) & 2--6 \; ($5/6$) & 2--6 \; ($5/6$)\\
+\midrule
+\textit{What the players know} & \textit{boycott hidden} & \textit{cut and boycott revealed}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%==========================================================
+\section{Materials and room}
+%==========================================================
+
+\begin{itemize}
+\item \textbf{Badges}, which also serve as name cards: one per player, drawn at random, as many marked ``PI'' as there are PIs and the rest marked ``J.'' Post-its work well. Players write their name on them; juniors use them to apply to a lab and to keep count of their papers.
+\item \textbf{Blank sheets} for the PIs, who write their lab's research line on one: it becomes the lab's sign.
+\item \textbf{Post-its}, one per player in addition to the badge, for the research and the ethical standard, and pens.
+\item \textbf{A laptop} running the console (Section~\ref{sec:software}), placed so that its screen faces the wall during the secret draw. Optionally a projector, connected as an \emph{extended} display.
+\item \textbf{A bell} (or a loud clap) for the job market, and a hat or box for blind draws.
+\item The \textbf{briefing slides} provided with the game: six slides for the briefing, plus a seventh with the second part of the story, to show only before round~3.
+\end{itemize}
+
+\textbf{Room.} PI tables along the walls, with the lab signs facing the room; an open space in the center for the job market; the laptop in a corner.
+
+%==========================================================
+\section{Before the first round}
+\label{sec:before}
+%==========================================================
+
+The preparation takes approx.\ 30 minutes and follows the first six briefing slides.
+
+\subsection{Step 0: the story (approx.\ 2 minutes)}
+Read the public story of Section~\ref{sec:story} aloud, with the story slide on the screen. Say nothing about the emergency.
+
+\subsection{Step 1: badges and lab signs (approx.\ 5--10 minutes)}
+Each player draws a badge, \textbf{PI} or \textbf{J}, and writes their name on it. PIs take a blank sheet and write their lab's \textbf{research line} on it. They can be creative. The sheet is the lab's sign: juniors will choose labs by it, and it does not change during the game. The console operator types the lab names into the software.
+
+\subsection{Step 2: the post-it, lines 1--3 (approx.\ 5 minutes)}
+Each player writes on the front of their post-it:
+\begin{enumerate}
+\item their research topic;
+\item one civilian application of their research;
+\item one military application of their research.
+\end{enumerate}
+Tell them to leave the back blank ``for a fourth thing,'' and say nothing more. Finding a military application of one's own research is itself an important reflection: give it time. Players can also look for military applications of their topic online.
+
+\subsection{Step 3: the rules (approx.\ 5 minutes)}
+Present the two accompanying rules slides: roles and goals, odds, papers per round, the key rule (juniors join a lab before knowing its funder), the sequence of one round, and the existence of a hidden rule that will be revealed before round 3. Do not mention the emergency or the budget cut.
+
+\subsection{Step 4: the ethical standard (approx.\ 5 minutes)}
+Now reveal the fourth thing. On the back of the post-it, each player writes one concrete ethical standard that they really hold, phrased for their role as a PI or a junior:
+\begin{center}\itshape ``I will never \ldots, even if my lab or my career depended on it.''\end{center}
+Possible examples are:
+\begin{itemize}
+\item \emph{PIs and juniors:} I will never work on military projects.
+\item \emph{PIs:} I will never accept military funding, even if my lab or my career depended on it.
+\item \emph{PIs and juniors:} I will never give up my right to publish my results.
+\item \emph{PIs:} I will never leave my junior researchers without work.
+\item \emph{Juniors:} I will never work on a military project unless I am told before I am hired (informed consent).
+\item \emph{PIs and juniors:} I will never refuse to help defend my country, even if it meant  working directly on weapons.
+\end{itemize}
+Insist that the standard must be \emph{real}: not one for the role, but one the player would defend in their own career. It is what turns the game from a strategy exercise into a reflection on real choices. Say also that the game is a game, and can be played with some lightness, but that everyone should try to put themselves in the shoes of the people behind the roles: losing funding, losing a job, or crossing a line they set for themselves.
+
+The post-it stays with its owner for the whole game, and players are encouraged to look at it whenever they choose a funder, a lab, or whether to stay or quit. In the debrief players are asked whether they crossed their standard, when, and why.
+
+\subsection{Step 5: lab advertisements (approx.\ 5 minutes)}
+Before round~1, each PI advertises their lab to the whole room in about half a minute: what the lab works on, why juniors should join it, what makes it special. PIs can be creative and funny with their research line, or reflect their real research. The advertisement says nothing about funding, which has not been chosen yet.
+
+%==========================================================
+\section{One round, step by step}
+%==========================================================
+
+Each round takes approx.\ 15--20 minutes; the durations given below are indicative. The sequence is identical in the three rounds; only the odds, and what the PIs see during the secret draw, change in round~3.
+
+\subsection{Before the draw: announcement and discussion (approx.\ 3--5 minutes)}
+\label{sec:discussion}
+The organizers announce the round and its years (2030--2033: PhD; 2033--2036: junior postdoc; 2036--2039: senior postdoc). In rounds 1 and 2 they remind everyone that a hidden rule exists. Before round 3 they read the second part of the story, with the seventh slide on the screen: the emergency, the budget cut and the boycott (Section~\ref{sec:hidden}).
+
+Then the room gets \textbf{3 to 5 minutes of open discussion} before the first PI goes to the laptop for the secret draw. The military funding agency and the anti-military movement make their case to the PIs; juniors lobby the PIs for what they want, for example insisting on public funding or asking for a secure position; PIs can talk to each other and to the juniors they hope to hire. Nothing said is binding: the funding choice remains secret.
+
+\subsection{The secret draw (approx.\ 2 minutes)}
+One PI at a time goes to the laptop, which faces the wall. The PI selects their lab, chooses \textbf{public} or \textbf{military}, confirms, and the die rolls on screen.
+\begin{itemize}
+\item \textbf{Rounds 1--2:} the PI sees the die but \emph{no verdict}; the screen only says that the choice is recorded. All results are announced together once every lab has drawn. This protects the hidden rule: a public lab funded on a 2 or a 3 would give it away.
+\item \textbf{Round 3:} the PI sees the verdict at once, or ``decided at the end'' when the PI chose public and rolled 2--5, a result that is successful only if every PI chose public.
+\end{itemize}
+Each PI may keep their choice and die to themselves, or talk about it: what they say is up to them.
+
+\subsection{Funding announced (approx.\ 1 minute)}
+The organizers announce, lab by lab, \textbf{funded} or \textbf{not funded}. The funder is \emph{not} announced. Funded labs open three positions; unfunded PIs turn their sign face down and, unless they obtain a bridge contract, hire nobody this round.
+
+\subsection{Open positions (approx.\ 1 minute)}
+Each funded lab announces that it has three open positions. Bridge labs open their two positions later, in wave~2 of the job market (Section~\ref{sec:bridge}). A PI of a funded lab never volunteers the funder; if asked, the PI may answer truthfully, dodge the question or lie. Bridge labs are known to be military. Juniors may look for labs close to their own research, or take any position available: how far from their own topic they are willing to go is another personal boundary.
+
+\subsection{Bridge contracts (during the job market)}
+\label{sec:bridge}
+Unfunded PIs are not out of the round: they may ask the \textbf{military funding agency} for a \emph{bridge contract}, a special military grant.
+\begin{itemize}
+\item \textbf{Supply.} Each round the agency has as many contracts as \textbf{half of the unfunded labs, rounded up} (for example 2 contracts for 3 or 4 unfunded labs).
+\item \textbf{Who gets them.} The agency decides. Unfunded PIs who want one must convince the agency, and may negotiate or compete with each other. A PI may also refuse to ask.
+\item \textbf{Once per game.} Each PI can obtain a bridge contract only once in the whole game.
+\item \textbf{What it gives.} A bridge lab opens \textbf{2 positions} for this round. It is military funding, and everyone knows it: the lab's sign is marked as a military bridge contract, so juniors know the funder \emph{before} they apply. A junior in a bridge lab scores $+1$ paper, and the PI scores the hires as usual.
+\end{itemize}
+\textbf{No bridge contracts when every PI chose public.} In a round when the hidden rule applies, the military funding agency cannot offer any bridge contract. Before round~3 the players must not learn the reason: simply announce that the agency has no contracts this round. From round~3, once the boycott has been revealed, the reason can be given.
+
+To save time, the negotiation overlaps with the job market (Section~\ref{sec:jobmarket}): it takes place during wave~1, while juniors apply to the funded labs. The console operator records the contracts awarded by the agency, and the projector shows the bridge labs before wave~2, when juniors still without a position can apply to them.
+
+This rule keeps unfunded PIs in the game, and it gives them a realistic dilemma: after losing a public grant, will they take defense money to keep their team?
+
+\subsection{Job market (approx.\ 6 minutes)}
+\label{sec:jobmarket}
+The game master opens the job market. Juniors walk around, talk to the PIs and choose a lab; meanwhile, unfunded PIs negotiate bridge contracts with the military funding agency (Section~\ref{sec:bridge}). Wait at least 3 minutes before ringing the first bell.
+\begin{enumerate}
+\item \textbf{Wave 1.} At the first bell, each junior leaves their badge (name card) on the table of one funded lab. About 30 seconds later a second bell rings and the badges are final. A lab with three badges or fewer hires them all; a lab with more draws three badges blindly and returns the others.
+\item \textbf{Wave 2.} Labs with free positions raise a hand, and the new bridge labs open their two positions, known to be military. Wave~2 starts once the agency has given out its bridge contracts, about 4 minutes after the job market opens. Juniors without a position try again, with the same procedure: a first bell, and a second one about 30 seconds later.
+\end{enumerate}
+Juniors still without a position are unemployed this round and score 0.
+
+\subsection{Reveal: stay or quit (approx.\ 1 minute)}
+At the reveal every PI announces the funding choice publicly, to the whole room: from this moment everyone knows which labs are public and which are military. In a military lab the PI may read out the military application written on their own post-it, so that the team knows what it would be working on. Each junior then decides alone:
+\begin{itemize}
+\item \textbf{stay}, and score the lab's papers for this round; or
+\item \textbf{quit}, and score 0. The position stays empty and the PI loses that hire.
+\end{itemize}
+
+\subsection{Hires and round results (approx.\ 1 minute)}
+The organizers record how many juniors are still in each funded lab (0--3) and each bridge lab (0--2). Juniors write their papers on their badge. We trust juniors to keep count of their papers faithfully; organizers who prefer not to can keep a separate record sheet, although this takes some time. The results of the round are then published: for every lab its funder (now public), whether it was funded, its hires this round and its hires so far. If the actors are playing, announce which of them won the round (Section~\ref{sec:actors}). Positions end: next round everyone returns to the job market.
+
+
+%==========================================================
+\section{The emergency, the budget cut and the boycott}
+\label{sec:hidden}
+%==========================================================
+
+\begin{secretbox}[The hidden rule: the boycott]
+If \textbf{every} PI chooses public funding in a given round, public funding succeeds on \textbf{2--6} for all labs that round. A single military choice cancels it for everyone. In a round when it applies, the military funding agency cannot offer bridge contracts. The rule is \textbf{secretly in force from round~1}. At the briefing, players are only told that a hidden rule exists and will be revealed before round~3; at that point they also learn that it has always been active.
+\end{secretbox}
+
+\textbf{Before round 3} the organizers read the second part of the story (Section~\ref{sec:story}) and announce two things together:
+\begin{enumerate}
+\item the \textbf{emergency and the budget cut}: from now on, public funding succeeds only on a 6, so military funding is almost the only option;
+\item the \textbf{boycott}, which is the hidden rule: if every PI chooses public this round, public funding succeeds on 2--6 for all labs.
+\end{enumerate}
+They also reveal that the rule has been in force since round~1: the players were never prevented from organizing, they just did not know. The software tells the organizers privately if the rule already applied in an earlier round.
+
+\subsection{Why it works}
+For each PI, a collective public round offers exactly the odds of military funding ($5/6$), with the papers of public funding for their juniors. But it requires \emph{everybody}. Defecting costs the defector nothing in terms of funding, since military funding still succeeds on 2--6, while it drops every other public PI to $1/6$ in round~3. In game-theoretical terms this is an assurance problem: the best outcome for the group is reachable only through trust, and the fear that one person defects is enough to make defection look rational. The budget cut makes the collective option most attractive exactly when trust has already been tested by two rounds of choices and reputations.
+
+\subsection{Why it stays hidden in rounds 1--2}
+Announced at the start, the rule would let PIs coordinate from round~1: nobody would take military money, nobody would face the reveal, and the central dilemma would disappear. Kept secret, it rarely triggers by chance, and its existence becomes a strong debrief question: \emph{would you have organized if you had known that collective refusal was possible? And in real life, who would have to create such an option?}
+
+
+
+
+
+%==========================================================
+\section{What the players are told, and what they are not}
+\label{sec:disclosure}
+%==========================================================
+
+The game relies on information being released at the right moment. This is the most important section for organizers.
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.2cm}L}
+\toprule
+\textbf{Information} & \textbf{Who knows, and when} & \textbf{Why}\\
+\midrule
+\endhead
+The story (Europe, 2030) & Everyone, read aloud at the start & It sets the scene and the stakes.\\
+Roles, goals, papers per round & Everyone, from the briefing & The basic rules.\\
+Odds: public 4--6, military 2--6 & Everyone, from the briefing & Players must be able to weigh their choices.\\
+Juniors join a lab before knowing its funder & Everyone, from the briefing & This is the key rule; it must be clear from the start.\\
+A hidden rule \emph{exists} & Everyone, from the briefing & It makes players attentive and suspicious, and it is honest: they know the rules are not complete.\\
+\addlinespace
+\textcolor{gmred}{Content of the hidden rule} & Organizers only, until just before round~3 & If PIs knew from the start, they could coordinate in round~1 and the dilemma of the game would disappear.\\
+\textcolor{gmred}{The hidden rule is active from round~1} & Organizers only, until just before round~3, when it is revealed together with the rule & Players were never prevented from organizing; they just did not know. This is a key debrief point.\\
+\textcolor{gmred}{The emergency and the budget cut in round~3} & Organizers only, until just before round~3 & A surprise worsening of public funding, which makes the collective option (the boycott) most attractive.\\
+\addlinespace
+The ``fourth thing'' on the post-it, the ethical standard (Section~\ref{sec:before}) & Announced only after the rules & Players first write about their research, then commit to a standard once they know the game.\\
+Each PI's choice (public or military) & The PI only; then everyone at the reveal & Secrecy during hiring is what creates the dilemma.\\
+Bridge contracts & Everyone, from the briefing; bridge labs are announced before wave~2 of the job market (Section~\ref{sec:jobmarket}) & Unlike ordinary military funding, juniors know in advance that a bridge position is military.\\
+Each die result & The PI who rolled it & Not announced: in rounds~1--2 an unexpected result could betray the hidden rule.\\
+\bottomrule
+\end{xltabular}
+
+\begin{secretbox}[Never disclose before round 3]
+\begin{itemize}[leftmargin=*]
+\item The hidden rule, the boycott: \emph{if every PI chooses public funding in a given round, public funding succeeds on 2--6 for all labs that round.}
+\item The emergency and the budget cut: \emph{in round 3, public funding succeeds only on a 6.}
+\item Why the agency has no bridge contracts in a round when every PI chose public.
+\end{itemize}
+Keep this document, and the organizers' screens of the software, away from the players.
+\end{secretbox}
+
+%==========================================================
+\section{What the numbers imply}
+\label{sec:numbers}
+%==========================================================
+
+\paragraph{For a PI.} Consider a PI who keeps the same strategy for the whole game, and whose team is full in every funded round (three juniors). Reaching the goal of 6 hires then requires being funded in at least two of the three rounds. The odds are those of Section~\ref{sec:odds}. The first table gives the chance of funding in each round and the chance of reaching at least two funded rounds; the second gives the expected number of hires.
+
+\begin{center}
+\textbf{Chance of being funded}\\[4pt]
+\begin{tabularx}{\linewidth}{Lcccc}
+\toprule
+\textbf{Strategy} & \textbf{Round 1} & \textbf{Round 2} & \textbf{Round 3} & \textbf{At least 2 rounds}\\
+\midrule
+Always military & $5/6$ & $5/6$ & $5/6$ & $93\%$\\
+Always public, no boycott & $1/2$ & $1/2$ & $1/6$ & $33\%$\\
+Always public, boycott in round~3 & $1/2$ & $1/2$ & $5/6$ & $67\%$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\textbf{Expected hires over the three rounds} (goal: 6)\\[4pt]
+\begin{tabularx}{\linewidth}{Lcc}
+\toprule
+\textbf{Strategy} & \textbf{Hires per funded round} & \textbf{Expected hires}\\
+\midrule
+Always military, nobody quits & $3$ & $7.5$\\
+Always military, $1.5$ quits per round on average & $1.5$ & $3.75$\\
+Always public, no boycott & $3$ & $3.5$\\
+Always public, boycott in round~3 & $3$ & $5.5$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\noindent What this shows:
+\begin{itemize}
+\item Military money is the safe route for a PI, \emph{as long as juniors do not quit}.
+\item Alone, a PI who stays public has only one chance in three of being funded in two rounds.
+\item The boycott brings public funding close to military funding, but only if \emph{every} PI takes part.
+\item Quits change the picture: with $1.5$ quits per round, a military PI expects fewer hires than a public PI in a successful boycott, and even with funding in all three rounds reaches only $4.5$ hires on average.
+\end{itemize}
+
+\paragraph{For a junior.} Three papers can be reached in several ways:
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Positions over the three rounds} & \textbf{Papers}\\
+\midrule
+Military, military, military & $1+1+1=3$\\
+One public and one military, in any order & $2+1=3$\\
+Two public & $2+2=4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Military money is therefore also a safe route for juniors, and quitting a military lab on principle has a real cost: a junior who quits once can still reach 3 papers only with at least one public position in the other two rounds.
+
+\paragraph{Why juniors choose first.} If juniors knew the funder in advance they would simply pick public labs, and the choice would cost nothing. Because they choose first and learn the funder afterward, the reveal becomes a real dilemma: stay, and often reach the goal, possibly crossing their own standard; or quit, keep their principles, and lose the round for themselves and for their PI. This mirrors accepting a real position before knowing how its results will be used.
+
+%==========================================================
+\section{End of the game and debrief}
+%==========================================================
+
+\subsection{Final results (approx.\ 3 minutes)}
+After round~3 the console projects the final results: for every lab the funder and hires round by round, the total hires and whether the PI reached 6; how many labs took military money at least once, counting bridge contracts; for every round, whether all labs chose public and how many juniors had a position. A chart groups the PIs into three strategies (only public, only military, both) and shows how many in each group reached 6 hires. Juniors who reached 3 papers are counted by a show of hands.
+
+\subsection{Debrief}
+The end of the game can open an informal discussion about what happened during the game. Here we give some examples of questions that can start it.
+
+\begin{itemize}
+\item \emph{Your research and your boundary.} How easy was it to find a military application of your own research? Look at the back of your post-it: did you cross your standard? When, and why?
+\item \emph{Your choices.} PIs: what did you tell your team, before and after they joined? Juniors: what changed after the reveal, and why did you stay or quit? Unfunded PIs: did you ask for a bridge contract, and why? Juniors: did you join a lab you knew was military?
+\item \emph{The system.} Did every PI choose public in round~3? Why, or why not? Would you have organized earlier if you had known the hidden rule? Was the choice free when public funding was scarce? Can a junior refuse when the supervisor controls their career?
+\item \emph{Beyond the game.} What would have made it easier to say no? Who is responsible for the final use of research: the PI, the junior, the funder or the institution? Is ``my research is basic'' still a valid position? Did reputation change your choices? What did the funding agency and the movement say that convinced you, or not?
+\end{itemize}
+
+%==========================================================
+\section{Timetable}
+%==========================================================
+
+The timetable below is indicative. The game lasts between 1~h~15~min and 1~h~30~min, not including the debrief, which follows. There is no strict timing: with less time, keep the rounds to about twelve minutes each, shorten the lab advertisements, or cut some additional rules such as the bridge contracts.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Time (approx.)} & \textbf{Phase} & \textbf{Content}\\
+\midrule
+0:00--0:02 & Story & Europe, 2030\\
+0:02--0:10 & Badges & draw PI or J, write name; PIs write their research line\\
+0:10--0:15 & Post-it, lines 1--3 & topic, civilian and military application\\
+0:15--0:20 & Rules & present the slides\\
+0:20--0:25 & Ethical standard & back of the post-it: a real boundary\\
+0:25--0:30 & Lab advertisements & each PI presents their lab\\
+0:30--0:47 & Round 1 & 2030--2033: PhD\\
+0:47--1:04 & Round 2 & 2033--2036: junior postdoc\\
+1:04--1:21 & Round 3 & 2036--2039: senior postdoc; emergency and boycott\\
+1:21--1:24 & Final results & \\
+from 1:24 & Debrief & open discussion\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+
+%==========================================================
+\section{Running the game with the software}
+\label{sec:software}
+%==========================================================
+
+The repository that accompanies this document \cite{repo2026} contains the briefing slides and \texttt{index.html}, a self-contained console that runs in any modern web browser without internet, installation or account. All data stay in the browser of the computer that runs it.
+
+\subsection{Starting}
+\begin{enumerate}
+\item Download the repository \cite{repo2026} (or only \texttt{index.html}) and double-click \texttt{index.html}. Alternatively, open the GitHub Pages version of the repository.
+\item In \emph{Setup}, enter the number of PIs and juniors and the lab names.
+\item Optionally connect a projector as an \emph{extended} display, click \emph{Open the projector window}, drag the new window to the projector and make it full screen. The projector shows only public information and the standing rules, with the hidden rule masked until round~3.
+\end{enumerate}
+
+\subsection{During the game}
+The console follows the phases \emph{Setup}, \emph{Round 1}, \emph{Round 2}, \emph{Round 3}, \emph{Final}. Each round goes through \emph{Before the draw}, \emph{Secret draw} (the booth used by the PIs), \emph{Funding announced}, \emph{Bridge contracts} (open it during wave~1 of the job market and record the contracts awarded by the agency; the software enforces the number available and the once-per-game limit), \emph{Hires} (entered by the organizers) and \emph{Round results}. Every screen has a button to move on and one to go back. If a PI taps the wrong lab or choice, the \emph{Organizers} button in the booth lets you erase that lab's draw. A two-click \emph{Restart the game} button is available on every announcement screen. At the end, the results can be saved as a CSV file.
+
+
+\subsection{Playing without a computer}
+The game also works on paper. Each PI writes P or M on a slip of paper and hands it, folded, to the console operator, who rolls a physical die out of sight and records choice and result on a master sheet (one row per lab, one column group per round: choice, die, funded, hires). The operator applies the odds of Section~\ref{sec:odds}, including the hidden rule, and announces only ``funded'' or ``not funded.'' In rounds~1--2, do not tell the PIs whether they are funded until all labs have drawn. For bridge contracts, the agency keeps a list of the PIs who have already used one, and the operator adds a ``bridge'' column to the master sheet.
+
+\section{Our first experience of the game}
+\label{sec:firstrun}
+
+We played the game for the first time at the Les Houches Cold Atoms School 2026, \emph{Measurement and dissipation in cold atomic systems} (Les Houches, France, October 26 -- November 6, 2026). It was part of a small evening event, proposed by the organizers of the school, to discuss the dual use of quantum technologies with the PhD students attending it. After dinner, a short talk introduced the military applications of quantum technologies and the manifesto~\cite{manifesto2026}. Instead of opening the usual debate after the talk, we chose to propose the game, so that each participant would first engage with their own position on the topic; the debate was postponed to the end of the game, in an informal setting.
+
+Participation was of course voluntary, and about half of the students took part: we assigned the roles of 7 PIs, 17 juniors, and the two actors. Some of the students who eventually decided not to play stayed for the first steps and wrote the first three lines of their post-it, so that they too had to think about the military applications of their own research.
+
+The students played with great enthusiasm and fully embraced their roles. This was helped by the fact that, after one week of school, they already knew each other well. Every round was lively, with most of the juniors pressing the PIs for public funding, and the two actors played their parts with a lot of energy.
+
+The PIs tended to choose public funding, but in every round one or two of them chose military money. In the first round, a PI with military funding ended up with a single hire, as two of the three juniors quit for ethical reasons. In the following rounds, as scarcity began to be felt, all positions were filled. The reveal of the hidden rule and of the emergency before the third round caused a real commotion: the PIs held a secret meeting to agree on the boycott, while the juniors organized a mass protest to push them toward it. Despite this, one PI ``betrayed'' the others and chose military money, so the boycott failed and only a few labs were funded.
+
+In the end only two PIs reached the goal, one with public funding only and the other with military funding only. Only five juniors obtained three papers, two of them exclusively through military positions. We attribute these few successes to the general preference for public funding, to bad luck with the dice and to the failure of the boycott in the last round.
+
+In the debrief, the PI who had chosen military funding throughout revealed that he personally opposes it, but had wanted to test whether a purely military strategy would pay off; it clearly did. Most of the juniors who reached their goal declared that they had had to cross their own ethical standards.
+
+The game sparked several informal discussions that went on until late at night, and in this sense it was a complete success. Many different views emerged, including the possibility of working on military projects only with prior informed consent, and they were voiced by students coming not only from Europe but also from Asia and America.
+
+Finally, we noticed that a large share of the students who played were opposed to military funding. Whether this reflects a genuine predominance of anti-militarist views among the new generation of researchers, in Europe and beyond, or a selection bias in who chose to play, is a question we cannot settle at this stage.
+
+\section*{Acknowledgments}
+We thank Matteo Bordin for inspiring us to propose this game at the Les Houches school, and for his useful comments on our first ideas for its design. We also thank the organizers of the Les Houches Cold Atoms School 2026, Marion Delehaye and Martin Robert-de-Saint-Vincent, for giving us the space to open a debate on the military use of quantum technologies and the opportunity to play the game with the students. Finally, we thank all the students who took part in the game and in the discussions that followed.
+
+\section*{Disclaimer on the use of AI}
+A large language model, Claude Opus 5.5, was used to develop the software console of the game, to check the consistency of the game dynamics through numerical simulations, and to assist in the preparation of this document and of the briefing slides. All the material was reviewed by the authors, who take full responsibility for the content of this document and for the functioning of the console.
+
+\vspace{1em}
+\noindent{\small This document is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0). You are free to use, adapt and share the game, including in your own courses and schools, provided you credit the original authors.\par}
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{krelina2021} M.~Krelina, ``Quantum technology for military applications,'' \emph{EPJ Quantum Technology} \textbf{8}, 24 (2021), \href{https://doi.org/10.1140/epjqt/s40507-021-00113-y}{doi:10.1140/epjqt/s40507-021-00113-y}.
+\bibitem{krelina2025} M.~Krelina, \emph{An Introduction to Military Quantum Technology for Policymakers}, SIPRI Background Paper, Stockholm International Peace Research Institute (March 2025), \href{https://doi.org/10.55163/DRDQ1599}{doi:10.55163/DRDQ1599}.
+\bibitem{altmann2026} J.~Altmann and H.~K\"ubler, ``Rydberg-atom electrical-field sensors -- a case study of dual use of quantum sensors,'' \emph{EPJ Quantum Technology} \textbf{13}, 32 (2026), \href{https://doi.org/10.1140/epjqt/s40507-026-00489-9}{doi:10.1140/epjqt/s40507-026-00489-9}.
+\bibitem{elgee2025} P.~Elgee, K.~C.~Cox, J.~Hill, P.~D.~Kunz and D.~H.~Meyer, ``Electrically small Rydberg sensor for three-dimensional determination of radio-frequency k-vectors,'' \emph{Physical Review Applied} \textbf{23}, 064022 (2025), \href{https://doi.org/10.1103/pthj-gy98}{doi:10.1103/pthj-gy98}.
+\bibitem{atarc2021} ATARC Quantum Working Group, \emph{Applied Quantum Computing for Today's Military}, white paper, Advanced Technology Academic Research Center (May 2021), \url{https://atarc.org/project/white-paper-applied-quantum-computing-for-todays-military/}.
+\bibitem{manifesto2026} Quantum Scientists for Disarmament, ``Quantum scientists for disarmament: a manifesto,'' \href{https://arxiv.org/abs/2601.14282}{arXiv:2601.14282} (2026); \url{https://disarmquantum.com}.
+\bibitem{critique1} C.~Ten Holter and M.~Wolf-Bauwens, ``Dual-use, quantum technologies, and responsible innovation: the challenges of responsible quantum in defence,'' \emph{EPJ Quantum Technology} \textbf{13}, 71 (2026), \href{https://doi.org/10.1140/epjqt/s40507-026-00531-w}{doi:10.1140/epjqt/s40507-026-00531-w}.
+\bibitem{critique2} M.~Krelina and U.~Mans, ``Rethinking dual-use in quantum technology'' (editorial), \emph{EPJ Quantum Technology} \textbf{13}, 91 (2026), \href{https://doi.org/10.1140/epjqt/s40507-026-00560-5}{doi:10.1140/epjqt/s40507-026-00560-5}.
+\bibitem{repo2026} M.~Cattaneo and N.~Bruno, \emph{Publish or Perish: The Grant Market in the ReArm Era} -- rules, briefing slides and offline console, GitHub repository (2026), \url{https://github.com/MarcoCattaneo/grant-market}.
+\bibitem{edf2021} Regulation (EU) 2021/697 of the European Parliament and of the Council of 29 April 2021 establishing the European Defence Fund, \emph{Official Journal of the European Union} L~170 (May 12, 2021), \url{https://eur-lex.europa.eu/eli/reg/2021/697/oj}.
+\bibitem{ecwp2024} European Commission, \emph{White Paper on options for enhancing support for research and development involving technologies with dual-use potential}, COM(2024) 27 final (January 24, 2024), \url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024DC0027}.
+\bibitem{readiness2025} European Commission and High Representative of the Union for Foreign Affairs and Security Policy, \emph{White Paper for European Defence -- Readiness 2030} (March 19, 2025), \url{https://defence-industry-space.ec.europa.eu/eu-defence-industry/white-paper-european-defence-readiness-2030_en}.
+\bibitem{ecf2025} European Commission, \emph{Proposal for a Regulation establishing the European Competitiveness Fund (ECF), including the specific programme for defence research and innovation activities}, COM(2025) 555 final (July 16, 2025), \url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0555}.
+\end{thebibliography}
+\endgroup
+
+
+\end{document}

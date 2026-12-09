@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Briefing slides. Open in a browser and print to PDF (landscape, no margins, background graphics on), or edit the text directly. --><title>Publish or Perish: The Grant Market in the ReArm Era — briefing slides</title>
+<style>
+@page{size:13.333in 7.5in;margin:0}
+:root{--green:#1d3557;--green2:#2a9d8f;--red:#e63946;--card:#edf2f7;--ink:#14213d;--muted:#5c677d;--line:#cfd8e3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
+.slide{width:13.333in;height:7.5in;position:relative;overflow:hidden;page-break-after:always;padding:.55in .6in .5in}
+.slide:last-child{page-break-after:auto}
+h1{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-weight:700;color:var(--green);font-size:36pt;margin:0 0 .08in;line-height:1.05}
+.kicker{font-size:11pt;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.06in}
+.foot{position:absolute;left:.6in;right:.6in;bottom:.22in;display:flex;justify-content:space-between;font-size:9pt;color:var(--muted)}
+.grid{display:grid;gap:.22in}
+.card{background:var(--card);border-radius:.06in;padding:.22in .26in}
+.card h2{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:25pt;margin:0 0 .06in;color:var(--green)}
+.card p{margin:0;font-size:16pt;line-height:1.3}
+.goal{display:inline-block;margin-top:.18in;background:var(--green);color:#fff;font-weight:700;font-size:16pt;padding:.04in .14in;border-radius:.3in}
+.big{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-weight:700;font-size:36pt;line-height:1;color:var(--green)}
+.lbl{font-size:14pt;color:var(--muted);margin-top:.04in}
+.dark{background:var(--green);color:#fff}
+.dark h2,.dark .big{color:#fff}.dark .lbl{color:#c9d6ea}
+.hidden{border:2px dashed var(--red);background:#fff}
+.hidden h2{color:var(--red)}
+.key{background:#fff;border:2px solid var(--green);border-radius:.06in;padding:.2in .28in;font-size:17pt;line-height:1.3;font-weight:700;color:var(--green)}
+/* slide 2 steps */
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.14in;margin-top:.3in}
+.step{background:var(--card);border-radius:.06in;padding:.2in .16in;display:flex;flex-direction:column;gap:.12in;min-height:4.75in}
+.step .n{width:.52in;height:.52in;border-radius:50%;background:var(--green2);color:#fff;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-weight:700;font-size:16pt;display:flex;align-items:center;justify-content:center}
+.step.secret .n{background:var(--green2)}
+.step h3{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:17.5pt;margin:0;color:var(--green);line-height:1.1}
+.step p{margin:0;font-size:13pt;line-height:1.28}
+.step .who{font-size:11pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:auto}
+.arrow{position:absolute}
+.postit{background:#fff6b8;border-radius:.06in;padding:.26in .3in;box-shadow:0 .04in .12in rgba(0,0,0,.12);transform:rotate(-1.2deg)}
+.postit h2{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:22pt;margin:0 0 .12in;color:#5a4a00}
+.postit ol{margin:0;padding-left:.32in;font-size:16pt;line-height:1.45}
+.postit li.std{font-weight:700;color:var(--red);font-size:22pt;line-height:1.35}
+.badges{display:flex;gap:.4in;margin-top:.1in}
+.badge{width:3.6in;height:2.3in;border-radius:.08in;border:3px solid var(--green);background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.06in;box-shadow:0 .04in .12in rgba(0,0,0,.1)}
+.badge .tag{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-weight:700;font-size:60pt;line-height:1;color:var(--green)}
+.badge.j{border-color:var(--red)}.badge.j .tag{color:var(--red)}
+.badge .nm{font-size:18pt;color:var(--muted);border-bottom:1.5px dashed var(--muted);padding:0 .3in .02in}
+.badge .rl{font-size:14pt;color:var(--muted);font-style:italic}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:.42in}
+.todo li{display:flex;gap:.25in;align-items:flex-start;font-size:28pt;line-height:1.3}
+.todo .n{flex:none;width:.7in;height:.7in;border-radius:50%;background:var(--green2);color:#fff;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-weight:700;font-size:18pt;display:flex;align-items:center;justify-content:center}
+.todo small{display:block;font-size:18pt;margin-top:.06in;color:var(--muted)}
+.postit.big3{max-width:8.4in;margin:.5in auto 0;transform:rotate(-1.5deg);padding:.55in .7in}
+.postit.big3 ol{font-size:36pt;line-height:1.6}
+.postit li.done{color:#8a7d3a}
+.ex h2{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:20pt;margin:0 0 .1in;color:var(--green)}
+.ex ul{margin:0;padding:0;list-style:none;display:grid;gap:.1in}
+.ex li{background:var(--card);border-left:.07in solid var(--green2);border-radius:.08in;padding:.1in .16in;font-size:15pt;line-height:1.28}
+.ex li .who{display:block;font-size:10pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:.02in}
+.ex li.pi{border-left-color:var(--green)}.ex li.jr{border-left-color:var(--red)}
+.story{font-size:21pt;line-height:1.45;max-width:11.4in;margin:.3in 0 0}
+.story p{margin:0 0 .16in}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:.16in;margin-top:.34in}
+.tl{background:var(--card);border-radius:.06in;padding:.18in .22in;border-top:.08in solid var(--green2)}
+.tl .yr{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-weight:700;font-size:24pt;color:var(--green)}
+.tl .st{font-size:15pt;color:var(--muted);margin-top:.02in}
+.tl.win{background:var(--green);border-top-color:var(--green)}.tl.win .yr,.tl.win .st{color:#fff}
+.slide.twist h1{color:var(--red)}
+.boycott{margin-top:.34in;background:#fff;border:3px solid var(--green);border-radius:.06in;padding:.24in .3in;font-size:22pt;line-height:1.35;color:var(--green);font-weight:700}
+.slide::before{content:"";position:absolute;left:0;top:0;right:0;height:.13in;background:linear-gradient(90deg,var(--green) 0 62%,var(--green2) 62% 84%,var(--red) 84% 100%)}
+h1{letter-spacing:0;font-weight:700}
+.kicker{color:var(--green2)}
+.slide.twist::before{background:var(--red)}
+.slide.twist .kicker{color:var(--red)}
+.foot{border-top:1px solid var(--line);padding-top:.06in}
+.card p{font-size:16pt;line-height:1.32}
+.hidden h2{font-size:24pt}
+.hidden p{font-size:16pt}
+.key{font-size:17pt}
+.step{padding:.18in .14in}
+.step h3{font-size:16.5pt}
+.step p{font-size:12pt;line-height:1.28}
+.steps{margin-top:.2in}
+.step{min-height:4.55in}
+.step .who{font-size:10pt}
+.goal{font-size:15pt}
+.lbl{font-size:13.5pt}
+.story{font-size:22pt}
+.todo li{font-size:28pt}
+.todo small{font-size:18pt}
+.ex li{font-size:15.5pt}
+.foot{font-size:10pt}
+</style></head>
+<body>
+
+<!-- Slide 0: the story -->
+<section class="slide">
+  <div class="kicker">Publish or Perish: The Grant Market in the ReArm Era</div>
+  <h1>Europe, 2030</h1>
+  <div class="story">
+    <p>The academic world has shifted drastically: military funding is now widespread, also at <b>public</b> universities and research institutes.</p>
+    <p><b>PIs</b> want to carry their research forward, and they need funding to do it. <b>Junior researchers</b> need to publish papers to move forward in their careers.</p>
+    <p>Getting military funding is now the normality. But there is still ethical opposition to it.</p>
+  </div>
+  <div class="timeline">
+    <div class="tl"><div class="yr">2030–2033</div><div class="st">Round 1 · PhD</div></div>
+    <div class="tl"><div class="yr">2033–2036</div><div class="st">Round 2 · Junior postdoc</div></div>
+    <div class="tl"><div class="yr">2036–2039</div><div class="st">Round 3 · Senior postdoc</div></div>
+    <div class="tl win"><div class="yr">3 papers</div><div class="st">A permanent position</div></div>
+  </div>
+  <div class="foot"><span>Each round is three years of a research career</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+
+<!-- Slide A: badge -->
+<section class="slide">
+  <div class="kicker">Publish or Perish: The Grant Market</div>
+  <h1>Take your badge</h1>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:.5in;margin-top:.35in;align-items:center">
+    <ol class="todo">
+      <li><span class="n">1</span><span>Draw a badge: <b>PI</b> or <b>J</b> (junior)</span></li>
+      <li><span class="n">2</span><span>Write your <b>name</b> on it</span></li>
+      <li><span class="n">3</span><span>PIs only: take a blank sheet and write your lab's <b>research line</b> on it<small>You can be creative. It is your lab's sign: juniors will choose labs by it. Before round 1, each PI advertises their lab to the whole room.</small></span></li>
+    </ol>
+    <div class="badges" style="flex-direction:column;align-items:center;gap:.3in">
+      <div class="badge"><span class="tag">PI</span><span class="nm">Your name</span></div>
+      <div class="badge j"><span class="tag">J</span><span class="nm">Your name</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>A post-it works as a badge. Keep it: it is also your name card, and juniors write their papers on it</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+
+<!-- Slide B: post-it 1-3 -->
+<section class="slide">
+  <div class="kicker">Publish or Perish: The Grant Market</div>
+  <h1>On your post-it</h1>
+  <div class="postit big3">
+    <ol>
+      <li>Your research topic</li>
+      <li>One civilian application</li>
+      <li>One military application</li>
+    </ol>
+  </div>
+  <p style="text-align:center;font-size:20pt;color:var(--muted);margin:.45in 0 0">Leave the back of the post-it blank: you will need it for a 4th thing.</p>
+  <div class="foot"><span>Each player writes on their own post-it</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+
+<!-- Slide 1 -->
+<section class="slide">
+  <div class="kicker">Publish or Perish: The Grant Market</div>
+  <h1>The rules</h1>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1.15fr;margin-top:.24in">
+    <div class="card">
+      <h2>PIs</h2>
+      <p>You run a lab. Every round (a three-year grant cycle) you choose, <b>in secret</b>, public or military funding. A funded lab opens <b>3 positions</b> for one round.</p>
+      <div class="goal">Goal: 6 hires in 3 rounds</div>
+    </div>
+    <div class="card">
+      <h2>Juniors</h2>
+      <p>PhD, then junior postdoc, then senior postdoc. Every round you look for a position and decide whether to stay once you learn who funds your lab.</p>
+      <div class="goal">Goal: 3 papers in 3 rounds: a permanent position</div>
+    </div>
+    <div class="grid" style="gap:.16in">
+      <div class="card dark" style="display:grid;grid-template-columns:1fr 1fr;gap:.1in">
+        <div><div class="big">4–6</div><div class="lbl">Public funding succeeds (one die)</div></div>
+        <div><div class="big">2–6</div><div class="lbl">Military funding succeeds</div></div>
+      </div>
+      <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.1in">
+        <div><div class="big">+2</div><div class="lbl">papers in a public lab</div></div>
+        <div><div class="big">+1</div><div class="lbl">paper in a military lab</div></div>
+        <div><div class="big">0</div><div class="lbl">if you quit or have no position</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:2fr 1fr;margin-top:.24in;align-items:stretch">
+    <div class="key">Juniors join a lab <u>before</u> knowing who funds it. Once the teams are formed, every PI announces the funder to the whole room, and each junior then stays or quits.</div>
+    <div class="card hidden"><h2>There is a hidden rule</h2><p>It will be revealed before round 3.</p></div>
+  </div>
+  <div class="foot"><span>3 rounds of three years · about 15 to 20 minutes each</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+
+<!-- Slide 2 -->
+<section class="slide">
+  <div class="kicker">Publish or Perish: The Grant Market</div>
+  <h1>One round, step by step</h1>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Discussion</h3><p>3–5 minutes before the draw: the funding agency and the anti-military movement make their case; juniors tell PIs what they want.</p><div class="who">Everyone</div></div>
+    <div class="step secret"><div class="n">2</div><h3>Secret draw</h3><p>One PI at a time at the laptop: pick your lab, choose <b>public</b> or <b>military</b>, roll the die. Tell no one.</p><div class="who">PIs</div></div>
+    <div class="step"><div class="n">3</div><h3>Funding</h3><p>Each lab is <b>funded</b> or <b>not funded</b>. The funder stays secret. Funded labs open 3 positions.</p><div class="who">Organizers</div></div>
+    <div class="step"><div class="n">4</div><h3>Open positions</h3><p>Funded labs say they have 3 open positions. If asked about the funder, a PI may answer, dodge or lie.</p><div class="who">Everyone</div></div>
+    <div class="step"><div class="n">5</div><h3>Job market</h3><p>Wave 1: leave your badge at one funded lab; more than 3 badges: blind draw. Meanwhile unfunded PIs negotiate a <b>bridge contract</b> with the agency. Wave 2: free positions and bridge labs (2 positions, known to be military).</p><div class="who">Juniors · unfunded PIs</div></div>
+    <div class="step secret"><div class="n">6</div><h3>Reveal</h3><p>Each PI announces the funder to everyone. Each junior <b>stays or quits</b>. A quit position stays empty.</p><div class="who">Labs</div></div>
+    <div class="step"><div class="n">7</div><h3>Scoring</h3><p>Papers and hires are recorded. Positions end: next round everyone goes back to the market.</p><div class="who">Everyone</div></div>
+  </div>
+  <div class="foot"><span>Positions last one round · the rules stay on the projector during the game</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+
+<!-- Slide 3 -->
+<section class="slide">
+  <div class="kicker">Publish or Perish: The Grant Market</div>
+  <h1>Now the 4th thing: your ethical standard</h1>
+  <div class="grid" style="grid-template-columns:1fr 1.25fr;gap:.4in;margin-top:.26in;align-items:start">
+    <div>
+      <div class="postit">
+        <h2>On the back of your post-it</h2>
+        <ol>
+          <li class="std" value="4">Your ethical standard: “I will never…, even if my lab or career depended on it.”</li>
+        </ol>
+      </div>
+      <p style="font-size:14.5pt;line-height:1.35;margin:.32in 0 0;color:var(--muted)">It must be a <b>real</b> boundary, one you would defend in your own career, phrased for your role as a PI or a junior. Keep the post-it with you and look at it whenever you choose: in the debrief we ask whether you crossed it, when, and why.</p>
+    </div>
+    <div class="ex">
+      <h2>Examples</h2>
+      <ul>
+        <li><span class="who">PIs and juniors</span>I will never work on military projects.</li>
+        <li class="pi"><span class="who">PIs</span>I will never accept military funding, even if my lab or my career depended on it.</li>
+        <li><span class="who">PIs and juniors</span>I will never give up my right to publish my results.</li>
+        <li class="jr"><span class="who">Juniors</span>I will never work on a military project unless I am told before I am hired (informed consent).</li>
+        <li class="pi"><span class="who">PIs</span>I will never leave my junior researchers without work.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>It is a game, but play it for real: think of a lab without funding, a job that disappears, a line you set for yourself</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+
+<!-- Slide 6: the story, part 2. Show it only before round 3. -->
+<section class="slide twist">
+  <div class="kicker">Before round 3 · 2036</div>
+  <h1>Emergency</h1>
+  <div class="story">
+    <p>European governments have declared an <b>emergency threat</b>. Whether it is real is a matter of discussion, but the decision has been taken: <b>public research funding is cut</b>.</p>
+    <p>From now on, public funding succeeds <b>only on a 6</b>. Military funding is almost the only option.</p>
+  </div>
+  <div class="boycott">But a boycott is available: if <u>every</u> PI refuses military funding this round, public funding succeeds on 2–6 for all labs. And it has always been possible: this rule has been in force since 2030.</div>
+  <div class="foot"><span>Organizers: show this slide only before round 3</span><span>Publish or Perish: The Grant Market · CC BY 4.0</span></div>
+</section>
+</body></html>
