@@ -30,17 +30,6 @@ Players are **principal investigators (PIs)**, who need funding to hire, and **j
 
 The game state is saved in the browser of the computer that runs it, so reloading the page does not lose the game; nothing is sent to any server. Use *Restart the game* to start over. If your browser blocks the projector window, allow pop-ups for the page, or open the console in a second window and add `#projector` to the end of the address.
 
-## The secrets, in one line
-
-Players are told that **a hidden rule exists**. Organizers know that (1) if every PI chooses public funding in a round, public funding succeeds on 2–6 for all labs, secretly from round 1 (the *boycott*), and (2) before round 3 European governments declare an emergency and public funding is cut, so that it succeeds only on a 6. Both are revealed just before round 3, as the second part of the story, together with the fact that the boycott has always been possible. Details in the rules document.
-
-## Disclaimers
-
-The story, the probabilities and the rewards are game devices: they do not describe any real funding program. They are, however, inspired by real situations: how easy it can be to obtain funding from military bodies, the way military agencies actively look for researchers, and the real ethical dilemmas that both PIs and junior researchers face.
-
-The game gives a more or less realistic picture of how research funding and academic careers are structured today. This does not mean that the authors consider this system just, or that they endorse it.
-
-A large language model was used to develop the console and to assist in the preparation of the rules document and the slides. All the material was reviewed by the authors, who take full responsibility for it.
 
 ## How to cite
 
