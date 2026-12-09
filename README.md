@@ -1,2 +1,2 @@
 # grant-market
-Software and rules for the role-play "Publish or Perish: The Grant Market in the ReArm Era"
+*The Grant Market in the ReArm Era* – rules, briefing slides and offline console
