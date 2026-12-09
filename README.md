@@ -1,6 +1,6 @@
 # Publish or Perish: The Grant Market in the ReArm Era
 
-A role-play on research funding, careers and **dual-use research**, lasting between 1 h 15 min and 1 h 30 min (not including the debrief), for about 15 to 50 doctoral and early-career researchers. It was conceived with quantum technologies in mind, but it applies to any research field and can be adapted to other scenarios. It was first played at the Les Houches Cold Atoms School in November 2026.
+A role-play on research funding, careers and **dual-use research**, lasting between 1 h 15 min and 1 h 30 min, for about 15 to 50 doctoral and early-career researchers. It was conceived with quantum technologies in mind, but it applies to any research field and can be adapted to other scenarios. It was first played at the Les Houches Cold Atoms School in November 2026.
 
 **Online console:** https://marcocattaneo.github.io/grant-market/
 
